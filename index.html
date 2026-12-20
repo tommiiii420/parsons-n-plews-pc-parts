@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parsons N' Plews PC Parts — Power Your Play</title>
+<meta name="description" content="Custom gaming PCs, PC components and upgrades from Parsons N' Plews PC Parts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="announcement">CUSTOM BUILDS • COMPONENTS • UPGRADES <span>— BUILT AROUND YOU</span></div>
+<header class="header">
+  <a class="logo" href="#home"><span class="logo-icon">P<span>N</span>P</span><span class="logo-text">PARSONS N' PLEWS<small>PC PARTS</small></span></a>
+  <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+  <nav id="nav"><a href="#shop">Shop</a><a href="#systems">Gaming PCs</a><a href="#builder">Custom Builder</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <button class="basket-btn" id="open-cart">Basket <b id="count">0</b></button>
+</header>
+<main id="home">
+<section class="hero">
+  <div class="hero-image"></div><div class="hero-shade"></div>
+  <div class="hero-content">
+    <div class="pill"><i></i> YOUR NEXT BUILD STARTS HERE</div>
+    <h1>POWER YOUR<br><span>PLAY.</span></h1>
+    <p>PC parts, gaming systems and custom builds made to match your setup, your games and your budget.</p>
+    <div class="hero-buttons"><a class="btn btn-primary" href="#shop">SHOP COMPONENTS <span>↗</span></a><a class="btn btn-glass" href="#builder">DESIGN A PC</a></div>
+    <div class="hero-proof"><div><strong>01</strong><small>FIND YOUR PARTS</small></div><div><strong>02</strong><small>PLAN YOUR BUILD</small></div><div><strong>03</strong><small>LEVEL UP</small></div></div>
+  </div>
+  <div class="hero-badge"><span>PNP</span><small>BUILT FOR<br>WHAT'S NEXT</small></div>
+</section>
+<section class="trust-strip"><div><b>✦</b> COMPONENTS & UPGRADES</div><div><b>✦</b> CUSTOM PC BUILDS</div><div><b>✦</b> FRIENDLY BUILD ADVICE</div></section>
+<section class="section shop-section" id="shop">
+ <div class="section-top"><div><span class="kicker">THE COMPONENT LINE-UP</span><h2>Find your <em>next upgrade.</em></h2></div><p>Browse our sample catalogue. Product models, availability and prices must be confirmed before taking orders.</p></div>
+ <div class="filters"><button class="filter active" data-filter="All">All parts</button><button class="filter" data-filter="GPU">Graphics cards</button><button class="filter" data-filter="CPU">Processors</button><button class="filter" data-filter="RAM">Memory</button><button class="filter" data-filter="Storage">Storage</button></div>
+ <div class="products" id="products"></div>
+</section>
+<section class="systems-section" id="systems">
+ <div class="section-top"><div><span class="kicker">READY-MADE PERFORMANCE</span><h2>Pick your <em>power level.</em></h2></div><p>Example PC packages. Treat these as placeholders until your exact components, pricing and build costs are confirmed.</p></div>
+ <div class="systems">
+  <article class="system-card"><div class="system-photo photo-one"><span>01 / STARTER</span></div><div class="system-info"><h3>THE STARTER</h3><p>Great first gaming PC for everyday play.</p><div class="chips"><span>1080P GAMING</span><span>16GB RAM</span><span>1TB SSD</span></div><div class="system-bottom"><strong>From £699</strong><button class="add-system" data-name="The Starter PC" data-price="699">ADD TO BASKET +</button></div></div></article>
+  <article class="system-card popular"><div class="system-photo photo-two"><span>02 / MOST POPULAR</span><b>POPULAR PICK</b></div><div class="system-info"><h3>THE PERFORMANCE</h3><p>Fast, smooth gaming with room to grow.</p><div class="chips"><span>1440P GAMING</span><span>32GB RAM</span><span>2TB SSD</span></div><div class="system-bottom"><strong>From £1,199</strong><button class="add-system" data-name="The Performance PC" data-price="1199">ADD TO BASKET +</button></div></div></article>
+  <article class="system-card"><div class="system-photo photo-three"><span>03 / ENTHUSIAST</span></div><div class="system-info"><h3>THE SHOWCASE</h3><p>High-end performance for gaming and creation.</p><div class="chips"><span>HIGH-END GPU</span><span>64GB RAM</span><span>2TB NVME</span></div><div class="system-bottom"><strong>From £1,899</strong><button class="add-system" data-name="The Showcase PC" data-price="1899">ADD TO BASKET +</button></div></div></article>
+ </div>
+</section>
+<section class="builder" id="builder">
+ <div class="builder-image"><div class="builder-sticker">YOUR<br><b>BUILD.</b><br>YOUR WAY.</div></div>
+ <div class="builder-content"><span class="kicker">LET'S SPEC IT OUT</span><h2>A PC that's<br><em>properly yours.</em></h2><p>Tell us what you need and we'll use your brief to start planning a build that fits.</p>
+ <form id="builder-form"><div class="field-row"><label>What are you building for?<select id="use"><option>Gaming</option><option>Gaming & streaming</option><option>Content creation</option><option>Work & everyday</option></select></label><label>Budget range<select id="budget"><option>Under £700</option><option>£700–£1,000</option><option>£1,000–£1,500</option><option>£1,500–£2,000</option><option>£2,000+</option></select></label></div><label>Preferred style<select id="style"><option>Black build</option><option>White build</option><option>RGB showcase</option><option>No preference</option></select></label><label>Email address<input id="email" type="email" required placeholder="you@example.com"></label><button class="btn btn-primary full">SEND MY BUILD BRIEF ↗</button><p class="form-note">Demo only — connect a form service to receive real enquiries.</p><p class="success" id="builder-message"></p></form>
+ </div>
+</section>
+<section class="about section" id="about"><div><span class="kicker">WHY PNP?</span><h2>Good gear.<br><em>Good guidance.</em></h2></div><div><p>At Parsons N' Plews PC Parts, the goal is simple: make PC building feel less complicated. Whether you're choosing your first graphics card or planning a full custom setup, we're here to help you find the right direction.</p><a class="btn btn-outline" href="#contact">MEET YOUR NEXT BUILD ↗</a></div></section>
+<section class="contact" id="contact"><div><span class="kicker">NEED A HAND?</span><h2>Let's talk <em>PCs.</em></h2><p>Got a question about a component, upgrade or custom build? Send an enquiry.</p><div class="contact-detail"><span>✉</span><div><b>Business enquiries</b><small>Add your business email before launch</small></div></div></div>
+<form id="contact-form"><label>Your name<input required placeholder="Name"></label><label>Email<input type="email" required placeholder="Email address"></label><label>Message<textarea required rows="4" placeholder="What can we help with?"></textarea></label><button class="btn btn-primary full">SEND ENQUIRY ↗</button><p class="form-note">Demo only — connect a form service before launch.</p><p class="success" id="contact-message"></p></form></section>
+</main>
+<footer><a class="logo" href="#home"><span class="logo-icon">P<span>N</span>P</span><span class="logo-text">PARSONS N' PLEWS<small>PC PARTS</small></span></a><p>© <span id="year"></span> Parsons N' Plews PC Parts</p><a href="#home">BACK TO TOP ↑</a></footer>
+<div class="overlay" id="overlay"></div><aside class="cart" id="cart"><div class="cart-head"><h3>Your basket</h3><button id="close-cart">✕</button></div><div id="cart-items" class="cart-items"><p>Your basket is empty.</p></div><div class="cart-foot"><div><span>Subtotal</span><b id="subtotal">£0.00</b></div><button class="btn btn-primary full" id="checkout">CONTINUE TO CHECKOUT ↗</button><p class="form-note">Demo basket — no payment is taken.</p><p class="success" id="checkout-msg"></p></div></aside>
+<script src="script.js"></script>
+</body></html>

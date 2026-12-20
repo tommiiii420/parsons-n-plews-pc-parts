@@ -1,0 +1,25 @@
+const products=[
+{id:1,name:"GeForce RTX 4070 SUPER",category:"GPU",desc:"Strong 1440p gaming graphics.",price:579,tag:"GRAPHICS",img:"https://images.unsplash.com/photo-1738245494097-9b1e3971c3eb?auto=format&fit=crop&w=700&q=80"},
+{id:2,name:"AMD Ryzen 7 7800X3D",category:"CPU",desc:"A gaming-focused desktop processor.",price:329,tag:"PROCESSOR",img:"https://images.unsplash.com/photo-1769353785928-e6ccc4b9e635?auto=format&fit=crop&w=700&q=80"},
+{id:3,name:"32GB DDR5 RGB Memory",category:"RAM",desc:"Fast memory for a modern build.",price:99,tag:"MEMORY",img:"https://images.unsplash.com/photo-1769353785928-e6ccc4b9e635?auto=format&fit=crop&w=700&q=80"},
+{id:4,name:"2TB NVMe SSD",category:"Storage",desc:"Quick storage for games and apps.",price:119,tag:"STORAGE",img:"https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=700&q=80"},
+{id:5,name:"GeForce RTX 4060",category:"GPU",desc:"A capable starting point for 1080p.",price:279,tag:"GRAPHICS",img:"https://images.unsplash.com/photo-1736457833722-35cf6dd38deb?auto=format&fit=crop&w=700&q=80"},
+{id:6,name:"AMD Ryzen 5 7600",category:"CPU",desc:"Six-core performance for everyday gaming.",price:179,tag:"PROCESSOR",img:"https://images.unsplash.com/photo-1769353785928-e6ccc4b9e635?auto=format&fit=crop&w=700&q=80"},
+{id:7,name:"16GB DDR5 Memory",category:"RAM",desc:"A straightforward memory upgrade.",price:54,tag:"MEMORY",img:"https://images.unsplash.com/photo-1769353785928-e6ccc4b9e635?auto=format&fit=crop&w=700&q=80"},
+{id:8,name:"1TB NVMe SSD",category:"Storage",desc:"Extra room for your favourite games.",price:69,tag:"STORAGE",img:"https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=700&q=80"}];
+let basket=[];const fmt=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);
+const grid=document.getElementById('products');
+function drawProducts(filter='All'){grid.innerHTML='';products.filter(p=>filter==='All'||p.category===filter).forEach(p=>{const el=document.createElement('article');el.className='product';el.innerHTML=`<div class="product-img"><img src="${p.img}" alt="PC hardware product photograph" loading="lazy"><span>${p.tag}</span></div><div class="product-info"><small>${p.category.toUpperCase()} / COMPONENT</small><h3>${p.name}</h3><p>${p.desc}</p><div class="product-buy"><strong>${fmt(p.price)}</strong><button data-add="${p.id}">ADD TO BASKET +</button></div></div>`;grid.appendChild(el)});}
+function add(item){basket.push({...item,id:Date.now()+Math.random()});drawBasket();}
+function drawBasket(){document.getElementById('count').textContent=basket.length;document.getElementById('subtotal').textContent=fmt(basket.reduce((n,p)=>n+p.price,0));const box=document.getElementById('cart-items');box.innerHTML=basket.length?basket.map(p=>`<div class="cart-line"><div><b>${p.name}</b><button data-remove="${p.id}">REMOVE</button></div><strong>${fmt(p.price)}</strong></div>`).join(''):'<p>Your basket is empty.</p>';}
+grid.addEventListener('click',e=>{const id=Number(e.target.dataset.add);if(!id)return;const p=products.find(x=>x.id===id);add({name:p.name,price:p.price});});
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');drawProducts(b.dataset.filter)}));
+document.querySelectorAll('.add-system').forEach(b=>b.addEventListener('click',()=>add({name:b.dataset.name+' (sample)',price:Number(b.dataset.price)})));
+const cart=document.getElementById('cart'),overlay=document.getElementById('overlay');function openCart(){cart.classList.add('open');overlay.classList.add('open')}function closeCart(){cart.classList.remove('open');overlay.classList.remove('open')}
+document.getElementById('open-cart').onclick=openCart;document.getElementById('close-cart').onclick=closeCart;overlay.onclick=closeCart;
+document.getElementById('cart-items').addEventListener('click',e=>{const id=Number(e.target.dataset.remove);if(!id)return;basket=basket.filter(p=>p.id!==id);drawBasket()});
+document.getElementById('checkout').onclick=()=>document.getElementById('checkout-msg').textContent=basket.length?'Demo checkout only: connect a secure payment provider before accepting orders.':'Your basket is empty.';
+document.getElementById('builder-form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('builder-message').textContent='Your build brief is ready. Connect a form service to receive real submissions.';});
+document.getElementById('contact-form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('contact-message').textContent='Thanks! Connect a form service to receive this enquiry.';});
+const menu=document.getElementById('mobile-menu'),nav=document.getElementById('nav');menu.onclick=()=>nav.classList.toggle('open');nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+document.getElementById('year').textContent=new Date().getFullYear();drawProducts();drawBasket();
